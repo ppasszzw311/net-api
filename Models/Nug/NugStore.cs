@@ -6,7 +6,7 @@ using System.Collections.Generic;
 namespace NET_API.Models.Nug
 {
   [Table("nug_store")]
-  public class NugStore
+  public class NugStore: BaseNugModel
   {
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
@@ -38,15 +38,7 @@ namespace NET_API.Models.Nug
     public string Address { get; set; }
 
     [Column("is_active")]
-    public bool IsActive { get; set; } = true;
-
-    [Column("created_at")]
-    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    public DateTime CreatedAt { get; private set; }
-
-    [Column("updated_at")]
-    [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
-    public DateTime UpdatedAt { get; private set; }
+    public bool IsActive { get; set; } = true;    
 
     // 導航屬性 - 關聯到 NugUser
     [ForeignKey("OwnerId")]

@@ -1,48 +1,48 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using NET_API.Data;
+using NET_API.Dtos.Nug;
 using NET_API.Models.Nug;
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace NET_API.Controllers
 {
-  [ApiController]
-  [Route("nug/[controller]")]
-  public class ProductController : ControllerBase
-  {
-    private readonly ApplicationDbContext _context;
-
-    public ProductController(ApplicationDbContext context)
+    [ApiController]
+    [Route("nug/[controller]")]
+    public class ProductController : ControllerBase
     {
-      _context = context;
-    }
+        private readonly ApplicationDbContext _context;
 
-    // GET: nug/Product
-    [HttpGet]
-    public async Task<ActionResult<IEnumerable<NugProduct>>> GetProducts()
-    {
-      return await _context.NugProducts
-          .Include(p => p.Store)
-          .ToListAsync();
-    }
+        public ProductController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
 
-    // GET: nug/Product/5
-    [HttpGet("{id}")]
-    public async Task<ActionResult<NugProduct>> GetProduct(int id)
-    {
-      var product = await _context.NugProducts
-          .Include(p => p.Store)
-          .FirstOrDefaultAsync(p => p.Id == id);
+        // GET: nug/Product
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<ProductResponseDto>>> GetProducts()
+        {
+            var products = await _context.NugProducts
+                .Include(p => p.Store)
+                .ToListAsync();
+            var productDtos = new List<ProductResponseDto>();
+            foreach (var product in products)
+            {
+                productDtos.Add(new ProductResponseDto(product));
+            }
+            return productDtos;
+        }
 
-      if (product == null)
-      {
-        return NotFound();
-      }
+        // GET: nug/Product/5
+        [HttpGet("{id}")]
+        public async Task<ActionResult<NugProduct>> GetProduct(int id)
+        {           
+            var product = await _context.NugProducts
+                .Include(p => p.Store)
+                .FirstOrDefaultAsync(p => p.Id == id);
+            if (product == null) return NotFound();
 
-      return product;
-    }
+            return Ok(new ProductResponseDto(product));
+        }
 
     // GET: nug/Product/store/{storeId}
     [HttpGet("store/{storeId}")]
@@ -56,7 +56,7 @@ namespace NET_API.Controllers
 
     // POST: nug/Product
     [HttpPost]
-    public async Task<ActionResult<NugProduct>> CreateProduct(NugProduct product)
+    public async Task<ActionResult<NugProduct>> CreateProduct([FromBody] NugProduct product)
     {
       if (!ModelState.IsValid)
       {
@@ -75,12 +75,9 @@ namespace NET_API.Controllers
 
     // PUT: nug/Product/5
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateProduct(int id, NugProduct product)
+    public async Task<IActionResult> UpdateProduct(int id, [FromBody] NugProduct product)
     {
-      if (id != product.Id)
-      {
-        return BadRequest();
-      }
+      if (id != product.Id) return BadRequest();
 
       if (!ModelState.IsValid)
       {
@@ -91,7 +88,6 @@ namespace NET_API.Controllers
       {
         _context.Entry(product).State = EntityState.Modified;
         // 防止更新 CreatedAt
-        _context.Entry(product).Property(x => x.CreatedAt).IsModified = false;
         await _context.SaveChangesAsync();
       }
       catch (DbUpdateConcurrencyException)

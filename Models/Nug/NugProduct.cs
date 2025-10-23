@@ -5,8 +5,8 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace NET_API.Models.Nug
 {
   [Table("nug_products")]
-  public class NugProduct
-  {
+  public class NugProduct: BaseNugModel
+    {
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     [Column("id")]
@@ -40,15 +40,7 @@ namespace NET_API.Models.Nug
 
     [Column("use_yn")]
     [StringLength(1)]
-    public string UseYn { get; set; } = "Y";
-
-    [Column("created_at")]
-    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    public DateTime CreatedAt { get; private set; }
-
-    [Column("updated_at")]
-    [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
-    public DateTime UpdatedAt { get; private set; }
+    public string UseYn { get; set; } = "Y";    
 
     // 導航屬性 - 關聯到 NugUser
     [ForeignKey("StoreId")]

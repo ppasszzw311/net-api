@@ -91,7 +91,7 @@ namespace NET_API.Controllers.Nug
       {
         _context.Entry(store).State = EntityState.Modified;
         // 防止更新 CreatedAt
-        _context.Entry(store).Property(x => x.CreatedAt).IsModified = false;
+        _context.Entry(store).Property(x => x.CreateAt).IsModified = false;
         await _context.SaveChangesAsync();
       }
       catch (DbUpdateConcurrencyException)

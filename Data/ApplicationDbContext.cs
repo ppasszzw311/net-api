@@ -52,4 +52,29 @@ public class ApplicationDbContext : DbContext
             .HasPrincipalKey(s => s.StoreId)
             .OnDelete(DeleteBehavior.Cascade);
     }
+
+    public override int SaveChanges()
+    {
+        ApplyTimestamps();
+        return base.SaveChanges();
+    }
+
+    private void ApplyTimestamps()
+    {
+        var utcNow = DateTime.UtcNow;
+
+        foreach (var entry in ChangeTracker.Entries<BaseNugModel>())
+        {
+            if (entry.State == EntityState.Added)
+            {
+                entry.Entity.CreateAt = utcNow;
+                entry.Entity.UpdateAt = utcNow;
+            }
+            else if (entry.State == EntityState.Modified)
+            {
+                entry.Property(x => x.CreateAt).IsModified = false;
+                entry.Entity.UpdateAt = utcNow;
+            }
+        }
+    }
 }

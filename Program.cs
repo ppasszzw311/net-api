@@ -1,9 +1,5 @@
-using Microsoft.AspNetCore.OpenApi;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 using DotNetEnv;
 using NET_API.Config;
-using Microsoft.Extensions.Logging;
 using Microsoft.EntityFrameworkCore;
 using NET_API.Data;
 using NET_API.Services.LineBot;
@@ -37,7 +33,7 @@ builder.Logging.AddDebug();
 // 配置 CORS
 var allowOrigins = new[] {
     "https://mak-web.zeabur.app",
-    "http://localhost:5173"  // 添加本地开发环境的前端地址
+    "http://localhost:5173"  // 添加開發的前端
 };
 builder.Services.AddCors(options =>
 {

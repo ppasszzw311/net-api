@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace NET_API.Models.Nug;
 
 [Table("nug_users")]
-public class NugUser
+public class NugUser : BaseNugModel
 {
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
@@ -14,11 +14,11 @@ public class NugUser
     [Required]
     [Column("id")]
     [StringLength(50)]
-    public string Id { get; set; }
+    public required string Id { get; set; }
 
     [Required]
     [Column("password")]
-    public string Password { get; set; }
+    public required string Password { get; set; }
 
     [Column("name")]
     [StringLength(100)]
@@ -35,11 +35,4 @@ public class NugUser
     [Column("is_active")]
     public bool IsActive { get; set; } = true;
 
-    [Column("created_at")]
-    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    public DateTime CreateAt { get; private set; }
-
-    [Column("updated_at")]
-    [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
-    public DateTime UpdateAt { get; private set; }
 }

@@ -2,10 +2,10 @@ namespace NET_API.Config;
 
 public class DbConnConfig
 {
-    // sqlite3³]©w
+    // sqlite3ï¿½]ï¿½w
     public bool? UseSqlite { get; set; }
     public string? SqlitePath { get; set; }
-    // postgreSQL³]©w
+    // postgreSQLï¿½]ï¿½w
     public string Host { get; set; } = Environment.GetEnvironmentVariable("DB_HOST") ?? "localhost";
     public int Port { get; set; } = int.Parse(Environment.GetEnvironmentVariable("DB_PORT") ?? "5432");
     public string Database { get; set; } = Environment.GetEnvironmentVariable("DB_NAME") ?? "net_api";
@@ -16,8 +16,8 @@ public class DbConnConfig
     {
         if (UseSqlite == true)
         {
-            if (string.IsNullOrWhiteSpace(Password))
-                throw new InvalidOperationException("½Ğ½T»{§AªºsqlitePath¬O§_¦³¸ô®|!");
+            if (string.IsNullOrWhiteSpace(SqlitePath))
+                throw new InvalidOperationException("è«‹ç¢ºèªä½ çš„sqlitePathæ˜¯å¦æœ‰è¨­å®šå€¼!");
             return $"Data Source={SqlitePath}";
         }
         return $"Host={Host};Port={Port};Database={Database};Username={Username};Password={Password};";

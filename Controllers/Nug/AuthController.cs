@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using NET_API.Data;
+using NET_API.Dtos.Nug;
 using NET_API.Models.Nug;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -9,43 +10,45 @@ using System.Text;
 
 namespace NET_API.Controllers.Nug
 {
-  [ApiController]
-  [Route("nug/[controller]")]
-  public class AuthController : ControllerBase
-  {
-    private readonly ApplicationDbContext _context;
-    private readonly IConfiguration _configuration;
-
-    public AuthController(ApplicationDbContext context, IConfiguration configuration)
+    [ApiController]
+    [Route("nug/[controller]")]
+    public class AuthController : ControllerBase
     {
-      _context = context;
-      _configuration = configuration;
-    }
+        private readonly ApplicationDbContext _context;
+        private readonly IConfiguration _configuration;
 
-    [HttpPost("login")]
-    public async Task<IActionResult> Login([FromBody] LoginRequest request)
-    {
-      var user = await _context.NugUsers
-          .FirstOrDefaultAsync(u => u.Id == request.Id && u.Password == request.Password);
-
-      if (user == null)
-      {
-        return Unauthorized(new { message = "帳號或密碼錯誤" });
-      }
-
-      var token = GenerateJwtToken(user);
-
-      return Ok(new
-      {
-        token,
-        user = new
+        public AuthController(ApplicationDbContext context, IConfiguration configuration)
         {
-          id = user.Id,
-          name = user.Name,
-          isActive = user.IsActive
+            _context = context;
+            _configuration = configuration;
         }
-      });
-    }
+
+        /// <summary>
+        /// 登入
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost("login")]
+        public async Task<IActionResult> Login([FromBody] LoginRequestDto request)
+        {
+            var user = await _context.NugUsers
+                .FirstOrDefaultAsync(u => u.Id == request.Id && u.Password == request.Password);
+
+            if (user == null)
+            {
+                return Unauthorized(new { message = "帳號或密碼錯誤" });
+            }
+
+            var token = GenerateJwtToken(user);
+            var userInfo = new NugUserInfo
+            {
+                Id = user.Id,
+                Name = user.Name,
+                IsActive = user.IsActive
+            };
+
+            return Ok(new LoginResponseDto(token, userInfo));
+        }
 
     private string GenerateJwtToken(NugUser user)
     {
@@ -70,11 +73,5 @@ namespace NET_API.Controllers.Nug
 
       return new JwtSecurityTokenHandler().WriteToken(token);
     }
-  }
-
-  public class LoginRequest
-  {
-    public string Id { get; set; }
-    public string Password { get; set; }
   }
 }
