@@ -1,11 +1,16 @@
+﻿using Infrastructure;
+using Infrastructure.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Modules.LineBot;
+using Modules.Notification;
+using Modules.Nug;
+using Modules.Nug.Data;
 using Modules.Stock;
 using Modules.Stock.Data;
+using Modules.TaiPower;
+using Modules.TaiPower.Data;
 using NET_API.Config;
 using NET_API.Data;
-using NET_API.Services;
-using NET_API.Services.SignalR;
 using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.DataProtection;
@@ -20,9 +25,12 @@ if (builder.Environment.IsDevelopment())
     Env.Load();
 }
 
-// ���Jstock �Ҳ�
+builder.Services.AddInfrastructure();
 builder.Services.AddStockModule();
 builder.Services.AddLineBotModule();
+builder.Services.AddNotificationModule();
+builder.Services.AddNugModule();
+builder.Services.AddTaiPowerModule();
 
 builder.Services.AddDataProtection()
     .SetApplicationName("NugAPI");
@@ -54,7 +62,6 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddControllers();
-builder.Services.AddSignalR();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -74,21 +81,9 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 
 builder.Services.AddSingleton<DbConnConfig>();
-builder.Services.AddScoped<NotificationService>();
-builder.Services.AddScoped<FontService>();
-builder.Services.AddScoped<ExcelService>();
-builder.Services.AddScoped<ChartService>();
-builder.Services.AddScoped<HtmlChartService>();
-builder.Services.AddScoped<WordExportService>();
-builder.Services.AddScoped<PdfExportService>();
-
-builder.Services.AddHttpClient<TaiPowerChartService>(client =>
-{
-    client.Timeout = TimeSpan.FromSeconds(30);
-});
-builder.Services.AddScoped<TaiPowerChartService>();
-
 builder.Services.AddScoped<IStockDbContext>(serviceProvider => serviceProvider.GetRequiredService<ApplicationDbContext>());
+builder.Services.AddScoped<INugDbContext>(serviceProvider => serviceProvider.GetRequiredService<ApplicationDbContext>());
+builder.Services.AddScoped<ITaiPowerDbContext>(serviceProvider => serviceProvider.GetRequiredService<ApplicationDbContext>());
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
@@ -135,3 +130,4 @@ app.MapControllers();
 app.MapHub<ChatHub>("/chathub");
 
 app.Run();
+
