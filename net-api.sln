@@ -4,6 +4,8 @@ VisualStudioVersion = 17.5.2.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NET-API", "NET-API.csproj", "{648A099F-A7A6-48AF-B87A-5BD2EF95CD25}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Modules.LineBot", "Modules\LineBot\Modules.LineBot.csproj", "{6D1CF1D5-679C-4B73-95A4-BEA72F3A1773}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Modules.Stock", "Modules\Stock\Modules.Stock.csproj", "{1E3051F3-F91B-4018-A3AA-F9FAD70DAF6E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Module.TaiPower", "Modules\TaiPower\Module.TaiPower.csproj", "{EC77F743-09BE-472C-A420-67B6DF111ADF}"
@@ -24,6 +26,10 @@ Global
 		{648A099F-A7A6-48AF-B87A-5BD2EF95CD25}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{648A099F-A7A6-48AF-B87A-5BD2EF95CD25}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{648A099F-A7A6-48AF-B87A-5BD2EF95CD25}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6D1CF1D5-679C-4B73-95A4-BEA72F3A1773}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6D1CF1D5-679C-4B73-95A4-BEA72F3A1773}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6D1CF1D5-679C-4B73-95A4-BEA72F3A1773}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6D1CF1D5-679C-4B73-95A4-BEA72F3A1773}.Release|Any CPU.Build.0 = Release|Any CPU
 		{1E3051F3-F91B-4018-A3AA-F9FAD70DAF6E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{1E3051F3-F91B-4018-A3AA-F9FAD70DAF6E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1E3051F3-F91B-4018-A3AA-F9FAD70DAF6E}.Release|Any CPU.ActiveCfg = Release|Any CPU

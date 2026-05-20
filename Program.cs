@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
+using Modules.LineBot;
 using Modules.Stock;
 using Modules.Stock.Data;
 using NET_API.Config;
 using NET_API.Data;
 using NET_API.Services;
-using NET_API.Services.LineBot;
 using NET_API.Services.SignalR;
 using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -22,6 +22,7 @@ if (builder.Environment.IsDevelopment())
 
 // ���Jstock �Ҳ�
 builder.Services.AddStockModule();
+builder.Services.AddLineBotModule();
 
 builder.Services.AddDataProtection()
     .SetApplicationName("NugAPI");
@@ -72,17 +73,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-builder.Services.AddSingleton<LineBotConfig>();
 builder.Services.AddSingleton<DbConnConfig>();
-
-builder.Services.AddHttpClient("LineBot", (serviceProvider, client) =>
-{
-    var config = serviceProvider.GetRequiredService<LineBotConfig>();
-    client.BaseAddress = new Uri("https://api.line.me/v2/bot/message/reply");
-    client.DefaultRequestHeaders.Add("Authorization", $"Bearer {config.ChannelAccessToken}");
-});
-
-builder.Services.AddScoped<LineService>();
 builder.Services.AddScoped<NotificationService>();
 builder.Services.AddScoped<FontService>();
 builder.Services.AddScoped<ExcelService>();

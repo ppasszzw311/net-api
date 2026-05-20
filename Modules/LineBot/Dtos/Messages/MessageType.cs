@@ -1,6 +1,6 @@
-namespace NET_API.Dtos;
+namespace Modules.LineBot.Dtos.Messages;
 
-public static class MessageTypeEnum
+public static class MessageType
 {
     public const string Text = "text";
     public const string Image = "image";

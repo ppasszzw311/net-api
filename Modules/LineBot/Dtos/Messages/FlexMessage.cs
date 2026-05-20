@@ -1,18 +1,6 @@
 using Newtonsoft.Json;
 
-namespace NET_API.Dtos;
-
-public class LineBotResponse
-{
-    public string replyToken {get; set;}
-    public List<LineBotResponseMessage> messages {get; set;}
-}
-public class LineBotResponseMessage 
-{
-    public string type {get; set;}
-    public string text {get; set;}
-
-}
+namespace Modules.LineBot.Dtos.Messages;
 
 public class FlexMessage
 {
@@ -20,10 +8,10 @@ public class FlexMessage
     public string Type { get; set; } = "flex";
 
     [JsonProperty("altText")]
-    public string AltText { get; set; }
+    public string AltText { get; set; } = string.Empty;
 
     [JsonProperty("contents")]
-    public BubbleContainer Contents { get; set; }
+    public BubbleContainer Contents { get; set; } = new();
 }
 
 public class BubbleContainer
@@ -32,13 +20,13 @@ public class BubbleContainer
     public string Type { get; set; } = "bubble";
 
     [JsonProperty("size", NullValueHandling = NullValueHandling.Ignore)]
-    public string Size { get; set; } // Optional (e.g., mega)
+    public string? Size { get; set; }
 
     [JsonProperty("header", NullValueHandling = NullValueHandling.Ignore)]
-    public BoxComponent Header { get; set; }
+    public BoxComponent? Header { get; set; }
 
     [JsonProperty("body", NullValueHandling = NullValueHandling.Ignore)]
-    public BoxComponent Body { get; set; }
+    public BoxComponent? Body { get; set; }
 }
 
 public class BoxComponent
@@ -50,10 +38,10 @@ public class BoxComponent
     public string Layout { get; set; } = "vertical";
 
     [JsonProperty("spacing", NullValueHandling = NullValueHandling.Ignore)]
-    public string Spacing { get; set; }
+    public string? Spacing { get; set; }
 
     [JsonProperty("contents")]
-    public List<TextComponent> Contents { get; set; }
+    public List<TextComponent> Contents { get; set; } = [];
 }
 
 public class TextComponent
@@ -62,14 +50,14 @@ public class TextComponent
     public string Type { get; set; } = "text";
 
     [JsonProperty("text")]
-    public string Text { get; set; }
+    public string Text { get; set; } = string.Empty;
 
     [JsonProperty("size", NullValueHandling = NullValueHandling.Ignore)]
-    public string Size { get; set; }
+    public string? Size { get; set; }
 
     [JsonProperty("weight", NullValueHandling = NullValueHandling.Ignore)]
-    public string Weight { get; set; }
+    public string? Weight { get; set; }
 
     [JsonProperty("color", NullValueHandling = NullValueHandling.Ignore)]
-    public string Color { get; set; }
+    public string? Color { get; set; }
 }

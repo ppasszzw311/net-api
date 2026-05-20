@@ -32,6 +32,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="Modules\LineBot\Modules.LineBot.csproj" />
     <ProjectReference Include="Modules\Stock\Modules.Stock.csproj" />
   </ItemGroup>
 
