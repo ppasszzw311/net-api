@@ -86,6 +86,19 @@ CREATE TABLE IF NOT EXISTS "nug_products" (
     CONSTRAINT "FK_nug_products_nug_store_store_id" FOREIGN KEY ("store_id") REFERENCES "nug_store" ("store_id") ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS "nug_refresh_tokens" (
+    "id" TEXT NOT NULL CONSTRAINT "PK_nug_refresh_tokens" PRIMARY KEY,
+    "user_id" TEXT NOT NULL,
+    "token_hash" TEXT NOT NULL,
+    "created_at" TEXT NOT NULL,
+    "expires_at" TEXT NOT NULL,
+    "revoked_at" TEXT NULL,
+    "created_by_ip" TEXT NULL,
+    "revoked_by_ip" TEXT NULL,
+    "replaced_by_token_hash" TEXT NULL,
+    CONSTRAINT "FK_nug_refresh_tokens_nug_users_user_id" FOREIGN KEY ("user_id") REFERENCES "nug_users" ("id") ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS "taipower_generation" (
     "time" TEXT NOT NULL CONSTRAINT "PK_taipower_generation" PRIMARY KEY,
     "east_generation" REAL NULL,
@@ -100,6 +113,8 @@ CREATE TABLE IF NOT EXISTS "taipower_generation" (
 );
 
 CREATE INDEX IF NOT EXISTS "IX_nug_products_store_id" ON "nug_products" ("store_id");
+CREATE UNIQUE INDEX IF NOT EXISTS "IX_nug_refresh_tokens_token_hash" ON "nug_refresh_tokens" ("token_hash");
+CREATE INDEX IF NOT EXISTS "IX_nug_refresh_tokens_user_id" ON "nug_refresh_tokens" ("user_id");
 CREATE INDEX IF NOT EXISTS "IX_nug_store_owner_id" ON "nug_store" ("owner_id");
 
 -- Sample data

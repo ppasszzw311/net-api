@@ -28,6 +28,7 @@ public class ApplicationDbContext : DbContext, ICommonDbContext, IStockDbContext
     public DbSet<NugUser> NugUsers { get; set; }
     public DbSet<NugStore> NugStores { get; set; }
     public DbSet<NugProduct> NugProducts { get; set; }
+    public DbSet<NugRefreshToken> NugRefreshTokens { get; set; }
 
     public DbSet<TaiPower> TaiPowers { get; set; }
 
@@ -46,6 +47,17 @@ public class ApplicationDbContext : DbContext, ICommonDbContext, IStockDbContext
             .WithMany(s => s.Products)
             .HasForeignKey(p => p.StoreId)
             .HasPrincipalKey(s => s.StoreId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<NugRefreshToken>()
+            .HasIndex(t => t.TokenHash)
+            .IsUnique();
+
+        modelBuilder.Entity<NugRefreshToken>()
+            .HasOne(t => t.User)
+            .WithMany()
+            .HasForeignKey(t => t.UserId)
+            .HasPrincipalKey(u => u.Id)
             .OnDelete(DeleteBehavior.Cascade);
     }
 }
