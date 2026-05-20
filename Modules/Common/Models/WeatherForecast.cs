@@ -1,6 +1,6 @@
-using System;
+﻿using System;
 
-namespace NET_API.Models;
+namespace Modules.Common.Models;
 
 public class WeatherForecast
 {
@@ -10,3 +10,4 @@ public class WeatherForecast
     public string? Summary { get; set; }
     public int TemperatureF { get; set; }
 } 
+

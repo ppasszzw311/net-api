@@ -1,7 +1,7 @@
 ﻿using System.Text;
 using System.Text.Json;
-using Modules.TaiPower.Dtos;
 using Microsoft.Extensions.Logging;
+using Modules.TaiPower.Dtos;
 
 namespace Modules.TaiPower.Services
 {
@@ -144,5 +144,4 @@ namespace Modules.TaiPower.Services
         public string Timestamp { get; set; } = string.Empty;
     }
 } 
-
 

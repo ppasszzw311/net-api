@@ -1,17 +1,17 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using NET_API.Data;
-using NET_API.Models;
+using Modules.Common.Data;
+using Modules.Common.Models;
 
-namespace NET_API.Controllers;
+namespace Modules.Common.Controllers;
 
 [ApiController]
 [Route("[controller]")]
 public class WeatherForecastController : ControllerBase
 {
-    private readonly ApplicationDbContext _context;
+    private readonly ICommonDbContext _context;
 
-    public WeatherForecastController(ApplicationDbContext context)
+    public WeatherForecastController(ICommonDbContext context)
     {
         _context = context;
     }
@@ -98,3 +98,4 @@ public class WeatherForecastController : ControllerBase
         return _context.WeatherForecasts.Any(e => e.Id == id);
     }
 }
+

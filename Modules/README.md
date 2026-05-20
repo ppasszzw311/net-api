@@ -42,6 +42,7 @@ The host calls `builder.Services.AddInfrastructure()` and maps the hub with `app
 
 ## Current Modules
 
+- `Modules/Common`: temporary home for APIs and models that do not yet have a clearer domain boundary.
 - `Modules/Stock`: stock data API.
 - `Modules/LineBot`: LINE webhook and reply/push API integration.
 - `Modules/Notification`: API entry point for SignalR notifications.

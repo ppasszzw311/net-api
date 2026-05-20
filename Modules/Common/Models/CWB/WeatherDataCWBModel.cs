@@ -1,4 +1,4 @@
-namespace NET_API.Models.CWB;
+﻿namespace Modules.Common.Models.CWB;
 
 public class WeatherDataCWBModel
 {

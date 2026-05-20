@@ -1,6 +1,8 @@
 ﻿using Infrastructure;
 using Infrastructure.SignalR;
 using Microsoft.EntityFrameworkCore;
+using Modules.Common;
+using Modules.Common.Data;
 using Modules.LineBot;
 using Modules.Notification;
 using Modules.Nug;
@@ -26,6 +28,7 @@ if (builder.Environment.IsDevelopment())
 }
 
 builder.Services.AddInfrastructure();
+builder.Services.AddCommonModule();
 builder.Services.AddStockModule();
 builder.Services.AddLineBotModule();
 builder.Services.AddNotificationModule();
@@ -81,6 +84,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 
 builder.Services.AddSingleton<DbConnConfig>();
+builder.Services.AddScoped<ICommonDbContext>(serviceProvider => serviceProvider.GetRequiredService<ApplicationDbContext>());
 builder.Services.AddScoped<IStockDbContext>(serviceProvider => serviceProvider.GetRequiredService<ApplicationDbContext>());
 builder.Services.AddScoped<INugDbContext>(serviceProvider => serviceProvider.GetRequiredService<ApplicationDbContext>());
 builder.Services.AddScoped<ITaiPowerDbContext>(serviceProvider => serviceProvider.GetRequiredService<ApplicationDbContext>());

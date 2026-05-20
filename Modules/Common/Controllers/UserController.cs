@@ -1,21 +1,20 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using NET_API.Data;
-using NET_API.Models;
+using Modules.Common.Data;
+using Modules.Common.Models;
 
-namespace NET_API.Controllers
-{
+namespace Modules.Common.Controllers {
     [ApiController]
     [Route("[controller]")]
     public class UserController : ControllerBase
     {
-        private readonly ApplicationDbContext _context;
+        private readonly ICommonDbContext _context;
 
-        public UserController(ApplicationDbContext context)
+        public UserController(ICommonDbContext context)
         {
             _context = context;
         }
@@ -106,3 +105,4 @@ namespace NET_API.Controllers
         }
     }
 }
+

@@ -1,15 +1,16 @@
 using Microsoft.EntityFrameworkCore;
+using Modules.Common.Data;
+using Modules.Common.Models;
 using Modules.Nug.Data;
 using Modules.Nug.Models;
 using Modules.Stock.Data;
 using Modules.Stock.Models;
 using Modules.TaiPower.Data;
 using Modules.TaiPower.Models;
-using NET_API.Models;
 
 namespace NET_API.Data;
 
-public class ApplicationDbContext : DbContext, IStockDbContext, INugDbContext, ITaiPowerDbContext
+public class ApplicationDbContext : DbContext, ICommonDbContext, IStockDbContext, INugDbContext, ITaiPowerDbContext
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)

@@ -1,6 +1,6 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace NET_API.Models;
+namespace Modules.Common.Models;
 
 public class UserModel
 {
