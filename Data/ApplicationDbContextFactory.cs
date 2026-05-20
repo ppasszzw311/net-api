@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using NET_API.Config;
 
@@ -21,7 +21,7 @@ namespace NET_API.Data
 
             if (dbConfig.UseSqlite == true)
             {
-                optionsBuilder.UseSqlite(dbConfig.GetConnectionString());
+                optionsBuilder.UseSqlite(dbConfig.GetConnectionString(Directory.GetCurrentDirectory()));
             }
             else
             {
@@ -32,3 +32,4 @@ namespace NET_API.Data
         }
     }
 }
+

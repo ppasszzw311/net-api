@@ -1,44 +1,41 @@
-using Microsoft.AspNetCore.OpenApi;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
-using DotNetEnv;
-using NET_API.Config;
-using Microsoft.Extensions.Logging;
 using Microsoft.EntityFrameworkCore;
+using Modules.Stock;
+using Modules.Stock.Data;
+using NET_API.Config;
 using NET_API.Data;
+using NET_API.Services;
 using NET_API.Services.LineBot;
+using NET_API.Services.SignalR;
+using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
-using Microsoft.AspNetCore.DataProtection;
-using NET_API.Services.SignalR;
-using NET_API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
-
-// 取得環境
 var environment = builder.Environment;
 
-// 在開發環境加載 .env 文件
 if (builder.Environment.IsDevelopment())
 {
     Env.Load();
 }
 
-// 配置數據保護
+// ���Jstock �Ҳ�
+builder.Services.AddStockModule();
+
 builder.Services.AddDataProtection()
     .SetApplicationName("NugAPI");
 
-// 配置日誌
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
 builder.Logging.AddDebug();
 
-// 配置 CORS
-var allowOrigins = new[] {
+var allowOrigins = new[]
+{
     "https://mak-web.zeabur.app",
-    "http://localhost:5173"  // 添加本地开发环境的前端地址
+    "http://localhost:5173"
 };
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowMakWeb", policy =>
@@ -55,14 +52,11 @@ builder.Services.AddCors(options =>
     });
 });
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddControllers();
-builder.Services.AddSignalR(); // 加入SignalR支援
+builder.Services.AddSignalR();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// 配置 JWT 認證（但不強制要求）
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -74,15 +68,13 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateIssuerSigningKey = true,
             ValidIssuer = builder.Configuration["Jwt:Issuer"],
             ValidAudience = builder.Configuration["Jwt:Audience"],
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]))
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
         };
     });
 
-// 註冊 LineBotConfig
 builder.Services.AddSingleton<LineBotConfig>();
 builder.Services.AddSingleton<DbConnConfig>();
 
-// 註冊LineBot
 builder.Services.AddHttpClient("LineBot", (serviceProvider, client) =>
 {
     var config = serviceProvider.GetRequiredService<LineBotConfig>();
@@ -99,23 +91,22 @@ builder.Services.AddScoped<HtmlChartService>();
 builder.Services.AddScoped<WordExportService>();
 builder.Services.AddScoped<PdfExportService>();
 
-// 註冊 HttpClient 和 TaiPowerChartService
 builder.Services.AddHttpClient<TaiPowerChartService>(client =>
 {
-    client.Timeout = TimeSpan.FromSeconds(30); // 設定30秒超時
+    client.Timeout = TimeSpan.FromSeconds(30);
 });
 builder.Services.AddScoped<TaiPowerChartService>();
 
-// 添加資料庫上下文服務
+builder.Services.AddScoped<IStockDbContext>(serviceProvider => serviceProvider.GetRequiredService<ApplicationDbContext>());
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
     var dbConnConfig = new DbConnConfig();
     builder.Configuration.GetSection("Database").Bind(dbConnConfig);
 
-    // 判定環境取得不同資料庫
     if (environment.IsDevelopment())
     {
-        options.UseSqlite(dbConnConfig.GetConnectionString());
+        options.UseSqlite(dbConnConfig.GetConnectionString(environment.ContentRootPath));
     }
     else
     {
@@ -132,22 +123,24 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment() && app.Configuration.GetValue("Database:AutoMigrate", true))
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    db.Database.Migrate();
+}
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
-// 使用 CORS
 app.UseCors("AllowMakWeb");
-
-// 添加認證和授權中間件（但不強制要求）
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-app.MapHub<ChatHub>("/chathub"); // 註冊路由
+app.MapHub<ChatHub>("/chathub");
 
 app.Run();
-

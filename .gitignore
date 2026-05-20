@@ -1,6 +1,6 @@
 appsettings.Development.json
-/bin
-/obj
+bin/
+obj/
 .env
 
 dev.db
